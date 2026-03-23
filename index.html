@@ -1,0 +1,432 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Question Bank Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb--one" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-wrap">
+      <p class="eyebrow">Student Success Toolkit</p>
+      <h1>Math Question Bank Pro</h1>
+      <p class="subtitle">Practice by class and chapter, test yourself in quiz mode, and track progress daily.</p>
+      <div class="hero-tags">
+        <span>Smart Practice</span>
+        <span>Quiz Engine</span>
+        <span>Progress Insights</span>
+      </div>
+      <div class="hero-metrics" aria-hidden="true">
+        <article>
+          <strong>Class 6-10</strong>
+          <span>Structured study flow</span>
+        </article>
+        <article>
+          <strong>Practice + Quiz</strong>
+          <span>Single study workspace</span>
+        </article>
+        <article>
+          <strong>OCR + Revision</strong>
+          <span>Book-backed support</span>
+        </article>
+      </div>
+      <div class="hero-summary-grid">
+        <section class="hero-summary-card" aria-label="Today Summary">
+          <div class="hero-summary-head">
+            <div>
+              <p class="actions-label">Today Summary</p>
+              <h3 id="heroSummaryGreeting">Today&apos;s Study Summary</h3>
+              <p id="heroSummaryScope" class="hero-summary-copy">Pick a class and chapter to build today&apos;s plan.</p>
+            </div>
+            <button id="resumeStudyBtn" type="button">Resume Study</button>
+          </div>
+          <div class="hero-summary-stats">
+            <article>
+              <span>Today Solved</span>
+              <strong id="heroSolvedToday">0</strong>
+            </article>
+            <article>
+              <span>Current Streak</span>
+              <strong id="heroStreak">0 days</strong>
+            </article>
+            <article>
+              <span>Last Quiz</span>
+              <strong id="heroLastQuiz">-</strong>
+            </article>
+            <article>
+              <span>Best Quiz</span>
+              <strong id="heroBestQuiz">-</strong>
+            </article>
+          </div>
+        </section>
+        <section class="hero-summary-card hero-summary-card--challenge" aria-label="Daily Challenge">
+          <p class="actions-label">Daily Challenge</p>
+          <div class="hero-challenge-meta">
+            <span id="dailyChallengeClass" class="bookmark-count">Class -</span>
+            <span id="dailyChallengeChapter" class="bookmark-count">Chapter</span>
+          </div>
+          <h3 id="dailyChallengeText">A fresh challenge will appear here.</h3>
+          <p class="hero-summary-copy">Open one focused challenge question for today.</p>
+          <button id="openDailyChallengeBtn" class="secondary-btn" type="button">Open Challenge</button>
+        </section>
+        <section class="hero-summary-card hero-summary-card--tutor" aria-label="AI Tutor">
+          <div class="hero-summary-head">
+            <div>
+              <p class="actions-label">AI Tutor</p>
+              <h3 id="aiTutorTitle">Step-by-step help</h3>
+              <p id="aiTutorMeta" class="hero-summary-copy">The tutor explains the current practice question in simple steps.</p>
+            </div>
+            <button id="aiTutorUseCurrentBtn" class="secondary-btn" type="button">Use Current Question</button>
+          </div>
+          <p id="aiTutorQuestion" class="hero-tutor-question">Question: Select a practice question to start learning with the tutor.</p>
+          <div id="aiTutorSteps" class="hero-tutor-steps"></div>
+          <div class="hero-tutor-chat-block">
+            <div class="library-head">
+              <h3>Text Conversation</h3>
+              <button id="aiTutorClearChatBtn" class="secondary-btn" type="button">Clear Chat</button>
+            </div>
+            <div id="aiTutorChat" class="hero-tutor-chat"></div>
+            <div class="hero-tutor-input-row">
+              <input id="aiTutorInput" type="text" placeholder="Ask the tutor something about this question..." />
+              <button id="aiTutorSendBtn" type="button">Send</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="header-actions">
+      <p class="actions-label">Quick Actions</p>
+      <button id="themeToggleBtn" class="ghost-btn" type="button">Dark Mode</button>
+      <button id="focusModeBtn" class="ghost-btn" type="button">Focus Mode: Off</button>
+      <button id="exportBtn" class="ghost-btn" type="button">Export Progress</button>
+      <section class="profile-card" aria-label="Student Profile">
+        <div class="profile-card-head">
+          <div class="profile-avatar-wrap">
+            <img id="profilePreview" class="profile-avatar hidden" alt="Student profile" />
+            <div id="profileFallback" class="profile-fallback">S</div>
+          </div>
+          <div>
+            <h3 id="profileTitle">Student Profile</h3>
+            <p id="profileSubtitle">Add student details and a gallery photo.</p>
+          </div>
+        </div>
+
+        <input id="profilePhotoInput" type="file" accept="image/*" class="hidden" />
+
+        <div class="profile-actions">
+          <button id="profileUploadBtn" class="secondary-btn" type="button">Upload Photo</button>
+          <button id="profileRemoveBtn" class="secondary-btn" type="button">Remove Photo</button>
+        </div>
+
+        <div class="profile-grid">
+          <div class="form-group">
+            <label for="profileNameInput">Name</label>
+            <input id="profileNameInput" type="text" placeholder="Student name" />
+          </div>
+          <div class="form-group">
+            <label for="profileClassInput">Profile Class</label>
+            <select id="profileClassInput">
+              <option value="">Select class</option>
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="profileAgeInput">Age</label>
+            <input id="profileAgeInput" type="number" min="3" max="25" placeholder="Age" />
+          </div>
+        </div>
+
+        <div class="profile-badges-block">
+          <div class="library-head">
+            <h3>Achievement Badges</h3>
+            <span id="profileBadgeCount" class="bookmark-count">0 unlocked</span>
+          </div>
+          <div id="profileBadges" class="profile-badges"></div>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <div id="profileCropModal" class="crop-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileCropTitle">
+    <div class="crop-modal-card">
+      <div class="crop-modal-head">
+        <div>
+          <p class="actions-label">Profile Photo</p>
+          <h3 id="profileCropTitle">Crop Photo</h3>
+          <p class="crop-modal-copy">Drag the image to adjust it and use the slider to zoom.</p>
+        </div>
+        <button id="profileCropCloseBtn" class="ghost-btn" type="button">Close</button>
+      </div>
+
+      <div class="crop-stage">
+        <canvas id="profileCropCanvas" width="320" height="320" aria-label="Profile crop preview"></canvas>
+      </div>
+
+      <div class="crop-controls">
+        <div class="form-group">
+          <label for="profileCropZoom">Zoom</label>
+          <input id="profileCropZoom" type="range" min="100" max="300" step="1" value="100" />
+        </div>
+        <div class="crop-actions">
+          <button id="profileCropResetBtn" class="secondary-btn" type="button">Reset</button>
+          <button id="profileCropCancelBtn" class="secondary-btn" type="button">Cancel</button>
+          <button id="profileCropApplyBtn" type="button">Save Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-grid">
+    <section class="panel stats-panel" aria-label="Progress Overview">
+      <h2>Progress Overview</h2>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p>Total Questions</p>
+          <h3 id="statTotal">0</h3>
+        </article>
+        <article class="stat-card">
+          <p>Solved</p>
+          <h3 id="statSolved">0</h3>
+        </article>
+        <article class="stat-card">
+          <p>Accuracy</p>
+          <h3 id="statAccuracy">0%</h3>
+        </article>
+        <article class="stat-card">
+          <p>Current Streak</p>
+          <h3 id="statStreak">0 days</h3>
+        </article>
+      </div>
+      <div class="meter-wrap">
+        <div class="meter-topline">
+          <p>Syllabus Progress</p>
+          <span id="syllabusPercent">0%</span>
+        </div>
+        <div class="meter">
+          <div id="syllabusFill" class="meter-fill"></div>
+        </div>
+      </div>
+      <div class="saved-progress-card">
+        <div class="saved-progress-head">
+          <h3>Saved Progress</h3>
+          <span class="bookmark-count">localStorage</span>
+        </div>
+        <p id="savedScope" class="saved-progress-title">No saved chapter yet.</p>
+        <div class="saved-progress-meta">
+          <span id="savedScore">Last Quiz: -</span>
+          <span id="savedUpdated">Updated: -</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel controls-panel" aria-label="Study Controls">
+      <h2>Smart Filters</h2>
+      <div class="form-group">
+        <label>Class</label>
+        <div id="classChips" class="chip-row"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="chapterFilter">Chapter</label>
+          <select id="chapterFilter"></select>
+        </div>
+        <div class="form-group">
+          <label for="difficultyFilter">Difficulty</label>
+          <select id="difficultyFilter">
+            <option value="All">All</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="typeFilter">Question Type</label>
+          <select id="typeFilter">
+            <option value="All">All</option>
+            <option value="MCQ">MCQ</option>
+            <option value="Short">Short Answer</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="searchInput">Search by keyword</label>
+        <input id="searchInput" type="search" placeholder="fractions, trigonometry, probability..." />
+      </div>
+
+      <div class="toggle-row">
+        <label><input id="bookmarkOnly" type="checkbox" /> Bookmarks only</label>
+        <label><input id="weakOnly" type="checkbox" /> Weak topics only</label>
+      </div>
+
+      <div class="button-row">
+        <button id="clearFiltersBtn" class="secondary-btn" type="button">Clear Filters</button>
+        <button id="randomQuestionBtn" class="secondary-btn" type="button">Random Question</button>
+      </div>
+    </section>
+
+    <section class="panel practice-panel" aria-label="Practice Area">
+      <div class="mode-switch" role="tablist" aria-label="Study mode">
+        <button id="practiceTab" class="mode-btn active" type="button" role="tab" aria-selected="true">Practice Mode</button>
+        <button id="quizTab" class="mode-btn" type="button" role="tab" aria-selected="false">Quiz Mode</button>
+      </div>
+
+      <div id="practiceView">
+        <div class="practice-top">
+          <p id="questionCounter">Question 0 of 0</p>
+          <p id="activeFiltersLabel">Showing all questions</p>
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <div class="question-meta">
+            <span id="metaClass" class="pill"></span>
+            <span id="metaChapter" class="pill"></span>
+            <span id="metaDifficulty" class="pill"></span>
+            <span id="metaType" class="pill"></span>
+          </div>
+
+          <h3 id="questionText">No question available.</h3>
+
+          <div id="mcqOptions" class="options-grid"></div>
+
+          <div id="shortAnswerWrap" class="short-answer-wrap hidden">
+            <label for="shortAnswerInput">Your answer</label>
+            <input id="shortAnswerInput" type="text" placeholder="Type your final answer" />
+          </div>
+
+          <div id="feedbackBox" class="feedback hidden"></div>
+          <div id="solutionBox" class="solution hidden"></div>
+          <div id="aiExplainBox" class="ai-explain hidden"></div>
+
+          <div class="question-actions">
+            <button id="checkAnswerBtn" type="button">Check Answer</button>
+            <button id="aiExplainBtn" class="secondary-btn" type="button">AI Explain</button>
+            <button id="showSolutionBtn" class="secondary-btn" type="button">Show Solution</button>
+            <button id="markSolvedBtn" class="secondary-btn" type="button">Mark Solved</button>
+            <button id="bookmarkBtn" class="secondary-btn" type="button">Bookmark</button>
+          </div>
+        </article>
+
+        <div class="navigator">
+          <button id="prevQuestionBtn" class="secondary-btn" type="button">Previous</button>
+          <button id="nextQuestionBtn" type="button">Next</button>
+        </div>
+      </div>
+
+      <div id="quizView" class="hidden">
+        <div id="quizSetup" class="quiz-setup">
+          <h3>Chapter Quiz</h3>
+          <p>Create a quiz from your current filters. Only MCQs are included.</p>
+          <div id="quizSetupHint" class="setup-hint hidden"></div>
+          <div class="quiz-setup-controls">
+            <label for="quizLengthInput">Questions</label>
+            <input id="quizLengthInput" type="number" min="1" max="20" value="8" />
+            <button id="startQuizBtn" type="button">Start Quiz</button>
+          </div>
+        </div>
+
+        <div id="quizPlay" class="hidden">
+          <p id="quizProgress" class="quiz-progress"></p>
+          <h3 id="quizQuestionText"></h3>
+          <div id="quizOptions" class="options-grid"></div>
+          <div id="quizFeedback" class="feedback hidden"></div>
+          <div class="quiz-actions">
+            <button id="quizSubmitBtn" type="button">Submit</button>
+            <button id="quizNextBtn" class="secondary-btn" type="button" disabled>Next</button>
+          </div>
+        </div>
+
+        <div id="quizResult" class="hidden">
+          <h3 id="quizScoreHeadline">Quiz complete</h3>
+          <p id="quizSummary"></p>
+          <button id="playAgainBtn" type="button">Play Again</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="panel timer-panel" aria-label="Study Timer">
+      <h2>Study Timer</h2>
+      <div class="timer-box">
+        <p id="timerDisplay" class="timer-display">25:00</p>
+        <div class="timer-actions">
+          <button id="timerStartBtn" type="button">Start</button>
+          <button id="timerPauseBtn" type="button">Pause</button>
+          <button id="timerResetBtn" type="button">Reset</button>
+        </div>
+        <div class="timer-settings">
+          <label for="timerPreset">Duration</label>
+          <select id="timerPreset">
+            <option value="900">15 min</option>
+            <option value="1500" selected>25 min</option>
+            <option value="2700">45 min</option>
+            <option value="3600">60 min</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel weak-topics-panel" aria-label="Weak Topics Dashboard">
+      <h2>Weak Topics Dashboard</h2>
+      <div id="weakTopicsDashboard" class="weak-dashboard"></div>
+    </section>
+
+    <section class="panel chapters-panel" aria-label="Book Chapters">
+      <div class="library-head">
+        <h3>Book Chapters</h3>
+        <span id="chapterLibrarySummary" class="bookmark-count">Select a class</span>
+      </div>
+      <div class="chapter-library-block">
+        <div id="chapterLibrary" class="chapter-library"></div>
+      </div>
+    </section>
+
+    <section class="panel ocr-panel" aria-label="OCR Question Preview">
+      <div class="ocr-inline-block">
+        <div class="ocr-preview-head">
+          <div>
+            <h3>OCR Question Preview</h3>
+            <p>Imported snippets from the selected class and chapter PDF.</p>
+          </div>
+          <span id="ocrPreviewCount" class="bookmark-count">0 items</span>
+        </div>
+        <div id="ocrPreviewBox" class="ocr-preview-empty">
+          Select a class and chapter to see OCR-imported questions.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel insights-panel" aria-label="Insights">
+      <h2>Bookmarks</h2>
+      <div class="bookmark-toolbar">
+        <span id="bookmarkCount" class="bookmark-count">0 saved</span>
+        <button id="clearBookmarksBtn" class="secondary-btn" type="button">Clear</button>
+      </div>
+      <input id="bookmarkSearchInput" type="search" placeholder="Search bookmarks..." />
+      <ul id="bookmarkList" class="compact-list"></ul>
+
+      <h2>Recommended Revision</h2>
+      <ul id="recommendationList" class="compact-list"></ul>
+
+      <h2>Recent Activity</h2>
+      <ul id="activityList" class="compact-list"></ul>
+    </section>
+
+  </main>
+
+  <script src="ocr-bank.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
